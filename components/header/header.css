@@ -1,0 +1,22 @@
+#site-header{position:sticky;top:0;z-index:50;min-height:76px}
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);transition:box-shadow .2s}
+.site-header.scrolled{box-shadow:var(--shadow)}
+.nav-link{display:inline-flex;align-items:center;gap:.35rem;padding:.6rem .55rem;font-weight:500;font-size:.875rem;border-bottom:2px solid transparent;white-space:nowrap}
+.nav-link:hover,.nav-link[aria-current],.drop.current>button{color:var(--primary-light);border-bottom-color:var(--accent)}
+.drop{position:relative}
+.drop-menu{position:absolute;left:0;top:100%;min-width:15rem;background:#fff;border:1px solid var(--border);border-top:2px solid var(--accent);border-radius:0 0 .75rem .75rem;box-shadow:var(--shadow);padding:.4rem;visibility:hidden;opacity:0;transition:.15s}
+.drop.open .drop-menu{visibility:visible;opacity:1}
+.drop-menu a,.drawer-sub a{display:block;padding:.65rem .8rem;border-radius:.5rem;font-size:.9rem}
+.drop-menu a:hover,.drop-menu a[aria-current],.drawer-sub a[aria-current]{background:var(--background);color:var(--primary-light)}
+.lang{display:inline-flex;border:1px solid var(--border);border-radius:99px;padding:2px}
+.lang button{padding:.3rem .65rem;border-radius:99px;font-size:.75rem;font-weight:600;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--primary);color:#fff}
+#overlay{position:fixed;inset:0;background:rgba(10,30,29,.55);opacity:0;visibility:hidden;transition:.25s;z-index:60}
+#overlay.open{opacity:1;visibility:visible}
+#drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(22rem,100%);background:#fff;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:70;padding:1rem 1.25rem 2rem}
+#drawer.open{transform:none;visibility:visible}
+.drawer-link,#drawer summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:600;border-bottom:1px solid var(--border);cursor:pointer;list-style:none}
+#drawer summary::-webkit-details-marker{display:none}
+#drawer details[open] summary i{transform:rotate(180deg)}
+.drawer-sub{padding-left:.5rem}
+body.menu-open{overflow:hidden}

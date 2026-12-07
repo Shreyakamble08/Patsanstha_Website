@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us | NEW BRAND NAME</title>
+    <meta name="description"
+        content="Learn about our cooperative credit society, its history, vision, mission and leadership.">
+    <link rel="icon" href="../assets/images/logo/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        :root {
+            --about-green: #123c3a;
+            --about-deep: #0b2928;
+            --about-gold: #c6a45b;
+            --about-cream: #f5f4ef;
+            --about-paper: #fbfaf7;
+            --about-ink: #1d302e;
+            --about-muted: #687875;
+            --about-line: rgba(18, 60, 58, .13);
+            --about-radius: 18px;
+            --about-shadow: 0 16px 45px rgba(20, 48, 43, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--about-paper);
+            color: var(--about-ink);
+        }
+
+        .about-page {
+            overflow: hidden;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .about-wrap {
+            width: min(1160px, calc(100% - 44px));
+            margin-inline: auto;
+        }
+
+        .about-section {
+            padding: clamp(48px, 6vw, 76px) 0;
+            position: relative;
+        }
+
+        .about-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 13px;
+            color: #9a793b;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+        }
+
+        .about-kicker::before {
+            content: "";
+            width: 23px;
+            height: 1px;
+            background: var(--about-gold);
+        }
+
+        .about-heading {
+            margin: 0;
+            color: var(--about-green);
+            font: 700 clamp(27px, 3.3vw, 41px)/1.16 "Manrope", sans-serif;
+            letter-spacing: -.045em;
+        }
+
+        .about-copy {
+            color: var(--about-muted);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .about-small-title {
+            margin: 0;
+            color: var(--about-green);
+            font: 700 16px/1.35 "Manrope", sans-serif;
+        }
+
+        .about-rule {
+            height: 1px;
+            background: var(--about-line);
+        }
+
+        /* Hero */
+        .about-hero {
+            position: relative;
+            isolation: isolate;
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            background:
+                radial-gradient(ellipse at 80% 15%, rgba(198, 164, 91, .22), transparent 32%),
+                linear-gradient(112deg, #092b29 0%, #123c3a 58%, #1b4b43 100%);
+        }
+
+        .about-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: .18;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+            mix-blend-mode: soft-light;
+            pointer-events: none;
+        }
+
+        .about-hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 540px;
+            height: 540px;
+            right: -115px;
+            top: -180px;
+            border: 1px solid rgba(220, 195, 137, .23);
+            border-radius: 50%;
+            box-shadow: 0 0 0 42px rgba(220, 195, 137, .035), 0 0 0 90px rgba(220, 195, 137, .025),
+                0 0 0 145px rgba(220, 195, 137, .02);
+        }
+
+        .about-hero-inner {
+            position: relative;
+            z-index: 1;
+            padding: 68px 0 76px;
+        }
+
+        .about-breadcrumb {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, .63);
+            font-size: 11px;
+        }
+
+        .about-breadcrumb a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .about-breadcrumb span {
+            color: var(--about-gold);
+        }
+
+        .about-hero-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e1c98e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .about-hero-label::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--about-gold);
+        }
+
+        .about-hero h1 {
+            max-width: 760px;
+            margin: 17px 0 16px;
+            color: #fff;
+            font: 700 clamp(39px, 6.2vw, 72px)/1.04 "Manrope", sans-serif;
+            letter-spacing: -.06em;
+        }
+
+        .about-hero h1 em {
+            color: #ddc58c;
+            font-style: normal;
+        }
+
+        .about-hero-text {
+            max-width: 510px;
+            margin: 0;
+            color: rgba(255, 255, 255, .72);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .about-hero-bottom {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .about-hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 16px;
+            border-radius: 5px;
+            background: var(--about-gold);
+            color: #183b35;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .about-hero-link:hover {
+            background: #e0c783;
+            transform: translateY(-2px);
+        }
+
+        .about-hero-note {
+            color: rgba(255, 255, 255, .55);
+            font-size: 11px;
+        }
+
+        /* Intro */
+        .about-intro-grid {
+            display: grid;
+            grid-template-columns: 1fr .92fr;
+            gap: 66px;
+            align-items: center;
+        }
+
+        .about-intro-text {
+            max-width: 550px;
+        }
+
+        .about-intro-text .about-copy {
+            margin: 18px 0 0;
+        }
+
+        .about-history {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 19px;
+            border-top: 1px solid var(--about-line);
+        }
+
+        .about-history-year {
+            flex: 0 0 auto;
+            color: #a17f3f;
+            font: 800 25px/1 "Manrope", sans-serif;
+            letter-spacing: -.05em;
+        }
+
+        .about-history p {
+            margin: 0;
+            color: var(--about-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .about-building {
+            position: relative;
+            min-height: 320px;
+            padding: 16px;
+            border: 1px solid var(--about-line);
+            border-radius: 22px;
+            background: #eeeee7;
+        }
+
+        .about-building::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: .25;
+            background-image: radial-gradient(rgba(18, 60, 58, .25) .65px, transparent .65px);
+            background-size: 9px 9px;
+            pointer-events: none;
+        }
+
+        .about-building img {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 290px;
+            object-fit: contain;
+        }
+
+        .about-building-caption {
+            position: absolute;
+            left: -18px;
+            bottom: 25px;
+            padding: 12px 16px;
+            border-radius: 7px;
+            background: var(--about-green);
+            color: #fff;
+            box-shadow: var(--about-shadow);
+            font-size: 10px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        /* Vision & mission */
+        .about-purpose {
+            background: var(--about-cream);
+        }
+
+        .about-purpose::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: .22;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(18, 60, 58, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 60, 58, .04) 1px, transparent 1px);
+            background-size: 34px 34px;
+        }
+
+        .about-purpose-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: .82fr 1.18fr;
+            gap: 18px;
+        }
+
+        .about-purpose-card {
+            position: relative;
+            padding: 30px;
+            border: 1px solid rgba(18, 60, 58, .1);
+            border-radius: var(--about-radius);
+            background: rgba(255, 255, 255, .78);
+        }
+
+        .about-purpose-card.vision {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 265px;
+            overflow: hidden;
+            background: var(--about-green);
+            color: #fff;
+        }
+
+        .about-purpose-card.vision::after {
+            content: "“";
+            position: absolute;
+            right: 12px;
+            bottom: -82px;
+            color: rgba(255, 255, 255, .07);
+            font: 200px/1 Georgia, serif;
+        }
+
+        .about-card-index {
+            color: #b18d4d;
+            font: 700 10px "Manrope", sans-serif;
+            letter-spacing: .15em;
+        }
+
+        .about-purpose-card.vision .about-card-index {
+            color: #dfc78f;
+        }
+
+        .about-purpose-card.vision h2 {
+            position: relative;
+            z-index: 1;
+            max-width: 360px;
+            margin: 25px 0 0;
+            color: #fff;
+            font: 600 clamp(23px, 2.7vw, 34px)/1.28 "Manrope", sans-serif;
+            letter-spacing: -.04em;
+        }
+
+        .about-mission-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .about-mission-head h2 {
+            margin: 0;
+            color: var(--about-green);
+            font: 700 23px "Manrope", sans-serif;
+            letter-spacing: -.04em;
+        }
+
+        .about-mission-head i {
+            color: #b18d4d;
+            font-size: 19px;
+        }
+
+        .about-mission-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 22px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .about-mission-list li {
+            display: flex;
+            gap: 10px;
+            color: var(--about-muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .about-mission-list i {
+            flex: 0 0 auto;
+            margin-top: 3px;
+            color: #a78342;
+            font-size: 11px;
+        }
+
+        /* Values */
+        /* Core Values */
+        .values-section {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 8% 15%, rgba(190, 157, 91, .09), transparent 28%),
+                #f8f7f2;
+        }
+
+        .values-layout {
+            display: grid;
+            grid-template-columns: .85fr 1.4fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .values-intro {
+            max-width: 360px;
+        }
+
+        .values-intro .about-heading {
+            max-width: 330px;
+            margin-bottom: 14px;
+        }
+
+        .values-intro .about-copy {
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .values-line {
+            display: block;
+            width: 48px;
+            height: 3px;
+            margin-top: 20px;
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        .about-values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .about-value {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px;
+            background: rgba(255, 255, 255, .8);
+            border: 1px solid rgba(18, 60, 58, .09);
+            border-radius: 12px;
+            transition: .25s ease;
+        }
+
+        .about-value:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 22px rgba(18, 60, 58, .07);
+        }
+
+        .value-icon {
+            flex: 0 0 40px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            background: rgba(18, 60, 58, .07);
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .about-value h3 {
+            margin: 1px 0 5px;
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .about-value p {
+            margin: 0;
+            color: var(--muted-text);
+            font-size: 12.5px;
+            line-height: 1.55;
+        }
+
+        .about-note {
+            margin: 18px 0 0;
+            color: var(--muted-text);
+            font-size: 11px;
+            text-align: right;
+            opacity: .8;
+        }
+
+        @media (max-width: 768px) {
+            .values-layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .values-intro {
+                max-width: 520px;
+            }
+
+            .values-intro .about-heading {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-values-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .about-value {
+                padding: 14px;
+            }
+
+            .about-note {
+                text-align: left;
+            }
+        }
+
+        /* Chairman */
+        .about-chairman {
+            background: #f0f1eb;
+        }
+
+        .about-chairman-grid {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-chairman-photo {
+            position: relative;
+            padding: 10px;
+            border: 1px solid rgba(18, 60, 58, .15);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, .7);
+        }
+
+        .about-chairman-photo::before {
+            content: "";
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            left: -8px;
+            top: -8px;
+            border-top: 2px solid var(--about-gold);
+            border-left: 2px solid var(--about-gold);
+        }
+
+        .about-chairman-photo img {
+            display: block;
+            width: 100%;
+            height: 285px;
+            border-radius: 9px;
+            object-fit: cover;
+            object-position: center top;
+            background: #e3e5dd;
+        }
+
+        .about-chairman-name {
+            margin: 14px 0 2px;
+            color: var(--about-green);
+            text-align: center;
+            font: 700 15px "Manrope", sans-serif;
+        }
+
+        .about-chairman-role {
+            margin: 0;
+            color: var(--about-muted);
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .about-chairman-message {
+            max-width: 690px;
+        }
+
+        .about-quote-mark {
+            color: #b18d4d;
+            font: 70px/.6 Georgia, serif;
+        }
+
+        .about-chairman-message blockquote {
+            margin: 15px 0 0;
+            color: #4e625d;
+            font: 500 clamp(15px, 1.7vw, 18px)/1.85 "Manrope", sans-serif;
+        }
+
+        .about-signoff {
+            margin-top: 20px;
+            color: var(--about-green);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* People */
+        .about-people-section {
+            background: #fff;
+        }
+
+        .about-section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .about-section-head .about-copy {
+            max-width: 330px;
+            margin: 0 0 3px;
+            font-size: 12px;
+        }
+
+        .about-people-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .about-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid var(--about-line);
+            border-radius: 10px;
+            background: #fff;
+            transition: border-color .2s ease, transform .2s ease;
+        }
+
+        .about-person:hover {
+            transform: translateY(-3px);
+            border-color: rgba(177, 141, 77, .55);
+        }
+
+        .about-person-icon {
+            display: grid;
+            flex: 0 0 40px;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border-radius: 50%;
+            background: #edf1eb;
+            color: var(--about-green);
+        }
+
+        .about-person h3 {
+            overflow: hidden;
+            margin: 0 0 3px;
+            color: var(--about-green);
+            font: 700 12px "Manrope", sans-serif;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .about-person p {
+            margin: 0;
+            color: var(--about-muted);
+            font-size: 10px;
+        }
+
+        /* Achievements and timeline */
+        .about-progress {
+            display: grid;
+            grid-template-columns: .75fr 1.25fr;
+            gap: 55px;
+            align-items: start;
+        }
+
+        .about-achievements {
+            display: grid;
+            gap: 10px;
+        }
+
+        .about-achievement {
+            display: flex;
+            gap: 14px;
+            padding: 15px;
+            border: 1px solid var(--about-line);
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .about-achievement i {
+            display: grid;
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 8px;
+            background: #f2eee3;
+            color: #a78342;
+        }
+
+        .about-achievement h3 {
+            margin: 0 0 3px;
+            color: var(--about-green);
+            font: 700 12px "Manrope", sans-serif;
+        }
+
+        .about-achievement p {
+            margin: 0;
+            color: var(--about-muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .about-timeline {
+            position: relative;
+            display: grid;
+            gap: 0;
+            margin-top: 24px;
+            padding-left: 24px;
+        }
+
+        .about-timeline::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 7px;
+            bottom: 13px;
+            width: 1px;
+            background: #d6c59e;
+        }
+
+        .about-timeline-item {
+            position: relative;
+            padding: 0 0 22px 14px;
+        }
+
+        .about-timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -23px;
+            top: 4px;
+            width: 9px;
+            height: 9px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: var(--about-gold);
+            box-shadow: 0 0 0 1px var(--about-gold);
+        }
+
+        .about-timeline-item strong {
+            color: #9b783a;
+            font: 800 17px "Manrope", sans-serif;
+        }
+
+        .about-timeline-item p {
+            margin: 4px 0 0;
+            color: var(--about-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+        .about-cta {
+            position: relative;
+            overflow: hidden;
+            background: var(--about-green);
+            color: #fff;
+        }
+
+        .about-cta::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            right: 8%;
+            top: -190px;
+            border: 1px solid rgba(222, 199, 143, .25);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(222, 199, 143, .04), 0 0 0 75px rgba(222, 199, 143, .03);
+        }
+
+        .about-cta-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding-top: 38px;
+            padding-bottom: 38px;
+        }
+
+        .about-cta h2 {
+            margin: 0;
+            color: #fff;
+            font: 700 clamp(23px, 3vw, 32px)/1.2 "Manrope", sans-serif;
+            letter-spacing: -.04em;
+        }
+
+        .about-cta p {
+            margin: 8px 0 0;
+            color: rgba(255, 255, 255, .68);
+            font-size: 12px;
+        }
+
+        .about-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .about-cta-actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 5px;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .about-cta-actions a:first-child {
+            border-color: var(--about-gold);
+            background: var(--about-gold);
+            color: #173a34;
+        }
+
+        .about-cta-actions a:hover {
+            filter: brightness(1.08);
+        }
+
+        @media (max-width: 900px) {
+            .about-intro-grid {
+                gap: 35px;
+            }
+
+            .about-purpose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-purpose-card.vision {
+                min-height: 210px;
+            }
+
+            .about-people-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-progress {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .about-wrap {
+                width: min(100% - 32px, 540px);
+            }
+
+            .about-section {
+                padding: 46px 0;
+            }
+
+            .about-hero {
+                min-height: 390px;
+            }
+
+            .about-hero-inner {
+                padding: 45px 0 55px;
+            }
+
+            .about-breadcrumb {
+                margin-bottom: 28px;
+            }
+
+            .about-hero h1 {
+                font-size: clamp(39px, 12vw, 55px);
+            }
+
+            .about-hero-text {
+                font-size: 13px;
+            }
+
+            .about-hero-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .about-intro-grid,
+            .about-chairman-grid,
+            .about-progress {
+                grid-template-columns: 1fr;
+            }
+
+            .about-building {
+                min-height: 250px;
+            }
+
+            .about-building img {
+                height: 220px;
+            }
+
+            .about-building-caption {
+                left: 8px;
+                bottom: 12px;
+            }
+
+            .about-purpose-card {
+                padding: 23px;
+            }
+
+            .about-mission-list {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .about-values-head,
+            .about-section-head {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .about-values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-value {
+                min-height: 112px;
+                padding: 17px;
+            }
+
+            .about-value:nth-child(2) {
+                border-right: 0;
+            }
+
+            .about-value:nth-child(-n+2) {
+                border-bottom: 1px solid var(--about-line);
+            }
+
+            .about-chairman-grid {
+                gap: 28px;
+            }
+
+            .about-chairman-photo {
+                width: min(100%, 260px);
+                margin-inline: auto;
+            }
+
+            .about-chairman-photo img {
+                height: 265px;
+            }
+
+            .about-people-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .about-person {
+                padding: 10px;
+                gap: 8px;
+            }
+
+            .about-person-icon {
+                flex-basis: 34px;
+                width: 34px;
+                height: 34px;
+                font-size: 12px;
+            }
+
+            .about-person h3 {
+                font-size: 10px;
+            }
+
+            .about-person p {
+                font-size: 9px;
+            }
+
+            .about-cta-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding-top: 32px;
+                padding-bottom: 32px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .about-people-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[80] focus:bg-white focus:p-3">Skip to
+        content</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="about-page">
+
+        <!-- Hero banner -->
+        <section class="about-hero">
+            <div class="about-wrap about-hero-inner">
+                <nav class="about-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a><span>/</span><span aria-current="page">About Us</span>
+                </nav>
+                <p class="about-hero-label">Our story · Since 2001</p>
+                <h1>Prosperity grows<br>through <em>cooperation.</em></h1>
+                <p class="about-hero-text">A cooperative credit society built around trust, shared progress and
+                    accessible financial services for our community.</p>
+                <div class="about-hero-bottom">
+                    <a class="about-hero-link" href="#our-story">Discover our story <i
+                            class="fa-solid fa-arrow-down"></i></a>
+                    <span class="about-hero-note">People first. Progress together.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organisation and history -->
+        <section class="about-section" id="our-story">
+            <div class="about-wrap about-intro-grid">
+                <div class="about-intro-text">
+                    <p class="about-kicker">The organisation</p>
+                    <h2 class="about-heading">A community-focused approach to finance.</h2>
+                    <p class="about-copy">A rural non-agricultural cooperative credit society serving the financial
+                        needs of ordinary people through the cooperative model.</p>
+                    <div class="about-history">
+                        <span class="about-history-year">2001</span>
+                        <p>Established on Vijaya Dashmi in October 2001 by business leaders from the Ahmednagar
+                            industrial sector, with a focus on small entrepreneurs, traders, contractors and MIDC
+                            workers, and on self-employment, small and home industries and saving.</p>
+                    </div>
+                </div>
+                <div class="about-building">
+                    <img src="../assets/images/about/institution.svg" alt="Illustration of an institution building">
+                    <span class="about-building-caption">Built on cooperation</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision and mission -->
+        <section class="about-section about-purpose">
+            <div class="about-wrap about-purpose-grid">
+                <article class="about-purpose-card vision">
+                    <span class="about-card-index">01 / OUR VISION</span>
+                    <h2>To spread the message that there is no prosperity without cooperation.</h2>
+                </article>
+                <article class="about-purpose-card">
+                    <div class="about-mission-head">
+                        <h2>Our mission</h2>
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <ul class="about-mission-list">
+                        <li><i class="fa-solid fa-check"></i><span>Dependable, quick and accurate service</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Transparent and successful operations</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Adoption of current banking technology</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Simple, easy-to-use solutions</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Growing capability to keep quality high</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Stronger household finances through honest
+                                banking</span></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Core values -->
+        <section class="about-section values-section">
+            <div class="about-wrap">
+
+                <div class="values-layout">
+                    <div class="values-intro">
+                        <p class="about-kicker">Our foundation</p>
+                        <h2 class="about-heading">The values behind every relationship.</h2>
+                        <p class="about-copy">
+                            We believe meaningful banking begins with strong principles.
+                            These values guide every decision, interaction and service
+                            we provide to our members.
+                        </p>
+                        <span class="values-line"></span>
+                    </div>
+
+                    <div class="about-values-grid">
+                        <article class="about-value">
+                            <span class="value-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                            <div>
+                                <h3>Trust</h3>
+                                <p>Building lasting relationships through reliability, honesty and commitment.</p>
+                            </div>
+                        </article>
+
+                        <article class="about-value">
+                            <span class="value-icon"><i class="fa-solid fa-eye"></i></span>
+                            <div>
+                                <h3>Transparency</h3>
+                                <p>Keeping every process clear, fair and easy for our members to understand.</p>
+                            </div>
+                        </article>
+
+                        <article class="about-value">
+                            <span class="value-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                            <div>
+                                <h3>Service</h3>
+                                <p>Putting members first with responsive support and dependable solutions.</p>
+                            </div>
+                        </article>
+
+                        <article class="about-value">
+                            <span class="value-icon"><i class="fa-solid fa-people-group"></i></span>
+                            <div>
+                                <h3>Cooperation</h3>
+                                <p>Growing together by encouraging participation and shared progress.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <p class="about-note">
+                    These proposed values reflect the principles expressed in our mission.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Chairman's message -->
+        <section class="about-section about-chairman">
+            <div class="about-wrap about-chairman-grid">
+                <div class="about-chairman-photo">
+                    <img src="../assets/images/chairman.jpg" alt="Chairman portrait">
+                    <h3 class="about-chairman-name">[Chairman name]</h3>
+                    <p class="about-chairman-role">Chairman</p>
+                </div>
+                <div class="about-chairman-message">
+                    <p class="about-kicker">A message from our chairman</p>
+                    <h2 class="about-heading">Moving forward, together.</h2>
+                    <div class="about-quote-mark">“</div>
+                    <blockquote>
+                        It gives me great pleasure to welcome you to our banking family. Our journey has always been
+                        guided by trust, transparency and a commitment to serving our members with dedication. We
+                        continuously strive to provide reliable banking services, embrace new technologies and create
+                        financial opportunities that support the growth and well-being of our community. I sincerely
+                        thank our members, customers and employees for their continued trust and support. We look
+                        forward to building a stronger financial future together.
+                    </blockquote>
+                    <p class="about-signoff">With warm regards, &nbsp; [Chairman name]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Board of directors -->
+        <section class="about-section">
+            <div class="about-wrap">
+                <div class="about-section-head">
+                    <div>
+                        <p class="about-kicker">Governance</p>
+                        <h2 class="about-heading">Board of directors</h2>
+                    </div>
+                    <p class="about-copy">Leadership and guidance supporting the society's governance and direction.</p>
+                </div>
+                <div class="about-people-grid" id="board">
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user-tie"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Chairman</p>
+                        </div>
+                    </article>
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Vice Chairman</p>
+                        </div>
+                    </article>
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Director</p>
+                        </div>
+                    </article>
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Director</p>
+                        </div>
+                    </article>
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Director</p>
+                        </div>
+                    </article>
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Director</p>
+                        </div>
+                    </article>
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Director</p>
+                        </div>
+                    </article>
+                    <article class="about-person"><span class="about-person-icon"><i
+                                class="fa-solid fa-user"></i></span>
+                        <div>
+                            <h3>[Name]</h3>
+                            <p>Director</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <section class="about-cta">
+            <div class="about-wrap about-cta-inner">
+                <div>
+                    <h2>Let us talk about your plans.</h2>
+                    <p>Our team will explain current terms and the documents you need.</p>
+                </div>
+                <div class="about-cta-actions">
+                    <a href="../pages/contact.html#enquiry">Send an enquiry <i class="fa-solid fa-arrow-right"></i></a>
+                    <a data-tel="phone"><i class="fa-solid fa-phone"></i><span data-config="phone"></span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements and milestones -->
+        <section class="about-section">
+            <div class="about-wrap about-progress">
+                <div>
+                    <p class="about-kicker">Achievements</p>
+                    <h2 class="about-heading">Recognition and progress</h2>
+                    <p class="about-copy" style="margin-top:14px;">A growing institution shaped by member participation
+                        and a continued commitment to cooperative values.</p>
+                    <div class="about-achievements" style="margin-top:23px;">
+                        <article class="about-achievement"><i class="fa-solid fa-award"></i>
+                            <div>
+                                <h3>Awards and recognition</h3>
+                                <p>[Verified details to be added]</p>
+                            </div>
+                        </article>
+                        <article class="about-achievement"><i class="fa-solid fa-chart-line"></i>
+                            <div>
+                                <h3>Financial progress</h3>
+                                <p>[Verified details to be added]</p>
+                            </div>
+                        </article>
+                        <article class="about-achievement"><i class="fa-solid fa-people-group"></i>
+                            <div>
+                                <h3>Community work</h3>
+                                <p>[Verified details to be added]</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div>
+                    <p class="about-kicker">Our journey</p>
+                    <h2 class="about-heading">Institutional milestones</h2>
+                    <div class="about-timeline">
+                        <div class="about-timeline-item"><strong>2001</strong>
+                            <p>Society established on Vijaya Dashmi.</p>
+                        </div>
+                        <div class="about-timeline-item"><strong>[Year]</strong>
+                            <p>[Verified milestone: for example, branch opening]</p>
+                        </div>
+                        <div class="about-timeline-item"><strong>[Year]</strong>
+                            <p>[Verified milestone]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <div id="site-footer"></div>
+    <noscript>
+        <p class="p-4 text-center">Please enable JavaScript for navigation. <a class="underline"
+                href="../index.html">Home</a></p>
+    </noscript>
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/components.js"></script>
+</body>
+
+</html>

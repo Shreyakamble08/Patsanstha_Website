@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Deposits | NEW BRAND NAME</title>
+    <meta name="description"
+        content="Explore deposit options designed for everyday savings, business banking and future goals.">
+    <link rel="icon" href="../assets/images/logo/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        :root {
+            --dep-ink: #183c38;
+            --dep-green: #174b43;
+            --dep-green-2: #24665a;
+            --dep-gold: #c49a52;
+            --dep-paper: #f7f6f0;
+            --dep-muted: #687672;
+            --dep-line: rgba(24, 60, 56, .12);
+            --dep-shadow: 0 18px 50px rgba(22, 54, 49, .08);
+        }
+
+        body {
+            color: var(--dep-ink);
+        }
+
+        .dep-wrap {
+            width: min(1160px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .dep-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 52px 0 58px;
+            background:
+                radial-gradient(ellipse at 85% 18%, rgba(202, 168, 105, .17), transparent 30%),
+                radial-gradient(ellipse at 5% 100%, rgba(89, 137, 117, .22), transparent 34%),
+                linear-gradient(118deg, #103b36 0%, #174b43 58%, #1d554b 100%);
+            color: #fff;
+        }
+
+        .dep-hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            opacity: .15;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .dep-hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 480px;
+            height: 480px;
+            right: -130px;
+            top: -250px;
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 42px rgba(255, 255, 255, .025), 0 0 0 84px rgba(255, 255, 255, .025);
+        }
+
+        .dep-breadcrumb {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .7);
+            margin-bottom: 30px;
+        }
+
+        .dep-breadcrumb a {
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .dep-hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .dep-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dep-gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+        }
+
+        .dep-eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .dep-hero h1 {
+            font: 800 clamp(36px, 5vw, 60px)/1.08 Manrope, sans-serif;
+            letter-spacing: -.045em;
+            max-width: 650px;
+            margin: 17px 0;
+            color: #dad6c0;
+        }
+
+        .dep-hero-copy {
+            max-width: 520px;
+            color: rgba(255, 255, 255, .76);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .dep-hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 27px;
+        }
+
+        .dep-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 45px;
+            padding: 0 19px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .dep-btn-gold {
+            background: #d2ad6c;
+            color: #183c38;
+        }
+
+        .dep-btn-gold:hover {
+            background: #e0c18a;
+            transform: translateY(-2px);
+        }
+
+        .dep-btn-outline {
+            border: 1px solid rgba(255, 255, 255, .32);
+            color: #fff;
+        }
+
+        .dep-btn-outline:hover {
+            background: rgba(255, 255, 255, .09);
+        }
+
+        .dep-hero-art {
+            position: relative;
+            min-height: 330px;
+            display: grid;
+            place-items: center;
+        }
+
+        .dep-art-ring {
+            position: absolute;
+            width: 310px;
+            height: 310px;
+            border: 1px solid rgba(255, 255, 255, .17);
+            border-radius: 50%;
+        }
+
+        .dep-art-ring::before,
+        .dep-art-ring::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 50%;
+            inset: 24px;
+        }
+
+        .dep-art-ring::after {
+            inset: 48px;
+        }
+
+        .dep-art-card {
+            position: relative;
+            width: min(330px, 90%);
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .07));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .16);
+            backdrop-filter: blur(10px);
+            transform: rotate(-3deg);
+        }
+
+        .dep-art-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, .72);
+            font-size: 11px;
+        }
+
+        .dep-art-icon {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: rgba(213, 177, 112, .2);
+            color: #e3c58f;
+            font-size: 20px;
+        }
+
+        .dep-art-card strong {
+            display: block;
+            font: 700 25px Manrope, sans-serif;
+            margin: 28px 0 5px;
+        }
+
+        .dep-art-card small {
+            color: rgba(255, 255, 255, .65);
+            font-size: 11px;
+        }
+
+        .dep-art-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-top: 27px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, .16);
+            font-size: 10px;
+            color: rgba(255, 255, 255, .65);
+        }
+
+        .dep-art-bottom b {
+            color: #e3c58f;
+            font-size: 12px;
+        }
+
+        .dep-trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 29px;
+            color: rgba(255, 255, 255, .72);
+            font-size: 11px;
+        }
+
+        .dep-trust-row span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dep-trust-row i {
+            color: #d8b779;
+        }
+
+        .dep-section {
+            padding: 68px 0;
+        }
+
+        .dep-section.paper {
+            background: var(--dep-paper);
+        }
+
+        .dep-section.white {
+            background: #fff;
+        }
+
+        .dep-section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 30px;
+            margin-bottom: 28px;
+        }
+
+        .dep-kicker {
+            color: #a47d3f;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .dep-title {
+            color: var(--dep-ink);
+            font: 800 clamp(26px, 3vw, 36px)/1.15 Manrope, sans-serif;
+            letter-spacing: -.035em;
+            margin: 0;
+        }
+
+        .dep-section-desc {
+            max-width: 430px;
+            color: var(--dep-muted);
+            font-size: 13px;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .dep-scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .dep-scheme {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 220px;
+            padding: 22px;
+            border: 1px solid var(--dep-line);
+            border-radius: 11px;
+            background: #fff;
+            text-decoration: none;
+            color: inherit;
+            transition: .25s ease;
+            overflow: hidden;
+        }
+
+        .dep-scheme::after {
+            content: "";
+            position: absolute;
+            width: 105px;
+            height: 105px;
+            right: -45px;
+            bottom: -48px;
+            border: 1px solid rgba(196, 154, 82, .25);
+            border-radius: 50%;
+            box-shadow: 0 0 0 15px rgba(196, 154, 82, .045), 0 0 0 30px rgba(196, 154, 82, .035);
+            transition: .25s ease;
+        }
+
+        .dep-scheme:hover {
+            transform: translateY(-4px);
+            border-color: rgba(196, 154, 82, .7);
+            box-shadow: var(--dep-shadow);
+        }
+
+        .dep-scheme:hover::after {
+            transform: scale(1.18);
+        }
+
+        .dep-scheme-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .dep-scheme-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: var(--dep-green);
+            background: #edf3ef;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .dep-scheme-tag {
+            color: #99743d;
+            background: #f7f1e6;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .dep-scheme h3 {
+            font: 700 17px Manrope, sans-serif;
+            margin: 0 0 8px;
+        }
+
+        .dep-scheme p {
+            color: var(--dep-muted);
+            font-size: 12px;
+            line-height: 1.65;
+            margin: 0;
+            max-width: 290px;
+        }
+
+        .dep-scheme-link {
+            margin-top: auto;
+            padding-top: 18px;
+            color: var(--dep-green-2);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .dep-scheme-link i {
+            margin-left: 5px;
+            transition: .2s;
+        }
+
+        .dep-scheme:hover .dep-scheme-link i {
+            transform: translateX(4px);
+        }
+
+        .dep-highlight {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .dep-highlight-panel {
+            position: relative;
+            overflow: hidden;
+            min-height: 260px;
+            padding: 30px;
+            color: #fff;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #153f39, #226054);
+        }
+
+        .dep-highlight-panel::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 50%;
+            right: -80px;
+            bottom: -140px;
+            box-shadow: 0 0 0 25px rgba(255, 255, 255, .025), 0 0 0 50px rgba(255, 255, 255, .025);
+        }
+
+        .dep-highlight-panel .dep-kicker {
+            color: #d9b879;
+        }
+
+        .dep-highlight-panel h3 {
+            position: relative;
+            z-index: 1;
+            max-width: 360px;
+            font: 700 25px/1.25 Manrope, sans-serif;
+            margin: 12px 0;
+            color: #dad6c0;
+        }
+
+        .dep-highlight-panel p {
+            position: relative;
+            z-index: 1;
+            max-width: 390px;
+            color: rgba(255, 255, 255, .72);
+            font-size: 12px;
+            line-height: 1.75;
+        }
+
+        .dep-highlight-list {
+            display: grid;
+            gap: 17px;
+        }
+
+        .dep-highlight-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .dep-highlight-item>span {
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            color: var(--dep-green);
+            background: #edf3ef;
+        }
+
+        .dep-highlight-item h4 {
+            margin: 0 0 4px;
+            font: 700 14px Manrope, sans-serif;
+        }
+
+        .dep-highlight-item p {
+            margin: 0;
+            color: var(--dep-muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .dep-compare {
+            overflow: hidden;
+            border: 1px solid var(--dep-line);
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .dep-compare table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 580px;
+        }
+
+        .dep-compare th,
+        .dep-compare td {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--dep-line);
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .dep-compare thead th {
+            color: #fff;
+            background: var(--dep-green);
+            font-weight: 700;
+        }
+
+        .dep-compare tbody th {
+            color: var(--dep-ink);
+            font-weight: 700;
+        }
+
+        .dep-compare td {
+            color: var(--dep-muted);
+        }
+
+        .dep-compare tbody tr:last-child th,
+        .dep-compare tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .dep-compare tbody tr:hover {
+            background: #fafaf6;
+        }
+
+        .dep-table-link {
+            color: var(--dep-green-2);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .dep-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            counter-reset: steps;
+        }
+
+        .dep-step {
+            position: relative;
+            padding: 20px;
+            border: 1px solid var(--dep-line);
+            border-radius: 10px;
+            background: #fff;
+            counter-increment: steps;
+        }
+
+        .dep-step::before {
+            content: "0" counter(steps);
+            display: block;
+            margin-bottom: 17px;
+            color: #b58b4b;
+            font: 800 21px Manrope, sans-serif;
+        }
+
+        .dep-step h3 {
+            margin: 0 0 6px;
+            font: 700 14px Manrope, sans-serif;
+        }
+
+        .dep-step p {
+            margin: 0;
+            color: var(--dep-muted);
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        .dep-note {
+            margin-top: 16px;
+            color: #7a8580;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .dep-cta {
+            position: relative;
+            overflow: hidden;
+            padding: 45px 0;
+            color: #fff;
+            background: linear-gradient(110deg, #123d37, #1c554b);
+        }
+
+        .dep-cta::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: 8%;
+            top: -180px;
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 28px rgba(255, 255, 255, .025), 0 0 0 56px rgba(255, 255, 255, .025);
+        }
+
+        .dep-cta-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .dep-cta h2 {
+            color: #fff;
+            font: 700 clamp(23px, 3vw, 32px) Manrope, sans-serif;
+            margin: 0 0 7px;
+        }
+
+        .dep-cta p {
+            color: rgba(255, 255, 255, .7);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .dep-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dep-cta .dep-btn-outline {
+            border-color: rgba(255, 255, 255, .35);
+        }
+
+        @media(max-width:900px) {
+            .dep-hero-grid {
+                gap: 20px;
+                grid-template-columns: 1fr .8fr;
+            }
+
+            .dep-scheme-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dep-section {
+                padding: 55px 0;
+            }
+        }
+
+        @media(max-width:680px) {
+            .dep-wrap {
+                width: min(100% - 30px, 1160px);
+            }
+
+            .dep-hero {
+                padding: 30px 0 42px;
+            }
+
+            .dep-breadcrumb {
+                margin-bottom: 22px;
+            }
+
+            .dep-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .dep-hero h1 {
+                font-size: 39px;
+            }
+
+            .dep-hero-copy {
+                font-size: 13px;
+            }
+
+            .dep-hero-art {
+                min-height: 235px;
+                margin-top: 5px;
+            }
+
+            .dep-art-ring {
+                width: 220px;
+                height: 220px;
+            }
+
+            .dep-art-card {
+                width: 270px;
+                padding: 19px;
+            }
+
+            .dep-art-card strong {
+                margin-top: 18px;
+                font-size: 22px;
+            }
+
+            .dep-trust-row {
+                gap: 12px 18px;
+                margin-top: 20px;
+            }
+
+            .dep-section {
+                padding: 43px 0;
+            }
+
+            .dep-section-head {
+                display: block;
+                margin-bottom: 22px;
+            }
+
+            .dep-section-desc {
+                margin-top: 10px;
+            }
+
+            .dep-scheme-grid {
+                gap: 10px;
+            }
+
+            .dep-scheme {
+                min-height: 205px;
+                padding: 16px;
+            }
+
+            .dep-scheme h3 {
+                font-size: 15px;
+            }
+
+            .dep-scheme p {
+                font-size: 11px;
+            }
+
+            .dep-scheme-tag {
+                font-size: 8px;
+            }
+
+            .dep-highlight {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .dep-highlight-panel {
+                min-height: 220px;
+                padding: 24px;
+            }
+
+            .dep-steps {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .dep-step {
+                padding: 16px;
+            }
+
+            .dep-step::before {
+                margin-bottom: 9px;
+            }
+
+            .dep-cta-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width:390px) {
+            .dep-scheme-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dep-scheme {
+                min-height: unset;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[80] focus:bg-white focus:p-3">Skip to
+        content</a>
+    <div id="site-header"></div>
+
+    <main id="main">
+        <!-- Hero -->
+        <section class="dep-hero">
+            <div class="dep-wrap">
+                <nav class="dep-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a><span aria-hidden="true">/</span><span
+                        aria-current="page">Deposits</span>
+                </nav>
+                <div class="dep-hero-grid">
+                    <div>
+                        <p class="dep-eyebrow">Save with confidence</p>
+                        <h1>Small steps today.<br>Stronger tomorrows.</h1>
+                        <p class="dep-hero-copy">Whether you are building an everyday saving habit, managing business
+                            transactions or planning for a future goal, find a deposit option that fits your routine.
+                        </p>
+                        <div class="dep-hero-actions">
+                            <a class="dep-btn dep-btn-gold" href="#deposit-schemes">Explore deposit schemes <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                            <a class="dep-btn dep-btn-outline" href="../pages/contact.html#enquiry">Talk to our team</a>
+                        </div>
+                        <div class="dep-trust-row">
+                            <span><i class="fa-solid fa-shield-halved"></i> Member-focused service</span>
+                            <span><i class="fa-solid fa-file-lines"></i> Clear account guidance</span>
+                        </div>
+                    </div>
+                    <div class="dep-hero-art" aria-label="Illustration of a savings account card">
+                        <div class="dep-art-ring"></div>
+                        <div class="dep-art-card">
+                            <div class="dep-art-top"><span>YOUR SAVINGS JOURNEY</span><span class="dep-art-icon"><i
+                                        class="fa-solid fa-piggy-bank"></i></span></div>
+                            <strong>Plan. Save. Grow.</strong>
+                            <small>A little saved regularly can support a bigger goal.</small>
+                            <div class="dep-art-bottom"><span>NEW BRAND NAME<br>DEPOSIT SERVICES</span><b>Since
+                                    2001*</b></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deposit schemes -->
+        <section class="dep-section paper" id="deposit-schemes">
+            <div class="dep-wrap">
+                <div class="dep-section-head">
+                    <div>
+                        <p class="dep-kicker">Explore your options</p>
+                        <h2 class="dep-title">A deposit for every kind of goal.</h2>
+                    </div>
+                    <p class="dep-section-desc">Choose the way you want to save. Our team can help you understand the
+                        account features, applicable terms and documents before you apply.</p>
+                </div>
+                <div class="dep-scheme-grid">
+                    <a class="dep-scheme" href="../deposits/savings-account.html">
+                        <div class="dep-scheme-top"><span class="dep-scheme-icon"><i
+                                    class="fa-solid fa-piggy-bank"></i></span><span class="dep-scheme-tag">Everyday
+                                savings</span></div>
+                        <h3>Savings Account</h3>
+                        <p>Keep your everyday money accessible while building a regular saving habit for yourself and
+                            your family.</p>
+                        <span class="dep-scheme-link">Explore account <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="dep-scheme" href="../deposits/current-account.html">
+                        <div class="dep-scheme-top"><span class="dep-scheme-icon"><i
+                                    class="fa-solid fa-briefcase"></i></span><span class="dep-scheme-tag">For
+                                business</span></div>
+                        <h3>Current Account</h3>
+                        <p>Manage frequent receipts and payments with an account designed around day-to-day business
+                            activity.</p>
+                        <span class="dep-scheme-link">Explore account <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="dep-scheme" href="../deposits/fixed-deposit.html">
+                        <div class="dep-scheme-top"><span class="dep-scheme-icon"><i
+                                    class="fa-solid fa-vault"></i></span><span class="dep-scheme-tag">Planned
+                                savings</span></div>
+                        <h3>Fixed Deposit</h3>
+                        <p>Set aside a lump sum for a selected tenure, subject to the terms and conditions applicable to
+                            the scheme.</p>
+                        <span class="dep-scheme-link">Explore account <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="dep-scheme" href="../deposits/recurring-deposit.html">
+                        <div class="dep-scheme-top"><span class="dep-scheme-icon"><i
+                                    class="fa-solid fa-calendar-check"></i></span><span class="dep-scheme-tag">Monthly
+                                habit</span></div>
+                        <h3>Recurring Deposit</h3>
+                        <p>Build savings gradually by setting aside a planned instalment at regular intervals towards a
+                            future goal.</p>
+                        <span class="dep-scheme-link">Explore account <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <a class="dep-scheme" href="../deposits/daily-deposit.html">
+                        <div class="dep-scheme-top"><span class="dep-scheme-icon"><i
+                                    class="fa-solid fa-coins"></i></span><span class="dep-scheme-tag">Frequent
+                                deposits</span></div>
+                        <h3>Daily Deposit</h3>
+                        <p>Make saving part of your working day with small, frequent deposits suited to daily earners
+                            and local businesses.</p>
+                        <span class="dep-scheme-link">Explore account <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                    <div class="dep-scheme" style="background:#f2f0e8;border-style:dashed;">
+                        <div class="dep-scheme-top"><span class="dep-scheme-icon"><i
+                                    class="fa-solid fa-comments"></i></span><span class="dep-scheme-tag">Need
+                                guidance?</span></div>
+                        <h3>Not sure where to begin?</h3>
+                        <p>Tell us what you are saving for. Our team can help you compare the available deposit options.
+                        </p>
+                        <a class="dep-scheme-link" href="../pages/contact.html#enquiry">Speak with us <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why save with us -->
+        <section class="dep-section white">
+            <div class="dep-wrap dep-highlight">
+                <div class="dep-highlight-panel">
+                    <p class="dep-kicker">Saving made clear</p>
+                    <h3>A thoughtful approach to your money starts with the right information.</h3>
+                    <p>We believe members should understand how an account works before choosing it. Speak with our team
+                        for details about eligibility, deposit periods, rates and service terms.</p>
+                </div>
+                <div class="dep-highlight-list">
+                    <div class="dep-highlight-item"><span><i class="fa-solid fa-handshake"></i></span>
+                        <div>
+                            <h4>Personal guidance</h4>
+                            <p>Get help understanding the deposit option that aligns with your saving needs.</p>
+                        </div>
+                    </div>
+                    <div class="dep-highlight-item"><span><i class="fa-solid fa-scale-balanced"></i></span>
+                        <div>
+                            <h4>Clear terms</h4>
+                            <p>Review the applicable interest, tenure, charges and withdrawal conditions before opening
+                                an account.</p>
+                        </div>
+                    </div>
+                    <div class="dep-highlight-item"><span><i class="fa-solid fa-building-columns"></i></span>
+                        <div>
+                            <h4>Member-oriented banking</h4>
+                            <p>Access support from a team focused on dependable and transparent service.</p>
+                        </div>
+                    </div>
+                    <div class="dep-highlight-item"><span><i class="fa-solid fa-clipboard-check"></i></span>
+                        <div>
+                            <h4>Guidance through the process</h4>
+                            <p>Understand the documents and steps required for your selected deposit scheme.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick comparison with illustrative dummy data -->
+        <section class="dep-section paper">
+            <div class="dep-wrap">
+                <div class="dep-section-head">
+                    <div>
+                        <p class="dep-kicker">Quick comparison</p>
+                        <h2 class="dep-title">Which deposit fits your routine?</h2>
+                    </div>
+                    <p class="dep-section-desc">A simple overview to help you get started. Final features and conditions
+                        should be confirmed with the society.</p>
+                </div>
+                <div class="dep-compare">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Deposit type</th>
+                                <th scope="col">Suitable for</th>
+                                <th scope="col">Saving pattern</th>
+                                <th scope="col">Explore</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Savings Account</th>
+                                <td>Individuals and families</td>
+                                <td>As and when required</td>
+                                <td><a class="dep-table-link" href="../deposits/savings-account.html">Details</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Current Account</th>
+                                <td>Traders and businesses</td>
+                                <td>Frequent transactions</td>
+                                <td><a class="dep-table-link" href="../deposits/current-account.html">Details</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Fixed Deposit</th>
+                                <td>People with a lump sum</td>
+                                <td>One-time deposit for a tenure</td>
+                                <td><a class="dep-table-link" href="../deposits/fixed-deposit.html">Details</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Recurring Deposit</th>
+                                <td>Goal-based savers</td>
+                                <td>Regular instalments</td>
+                                <td><a class="dep-table-link" href="../deposits/recurring-deposit.html">Details</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Daily Deposit</th>
+                                <td>Daily earners and shopkeepers</td>
+                                <td>Small frequent deposits</td>
+                                <td><a class="dep-table-link" href="../deposits/daily-deposit.html">Details</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="dep-note">Illustrative comparison for website layout only. Product eligibility, minimum
+                    amounts, interest rates, tenure, withdrawal rules and other terms must be updated with
+                    society-approved information before publishing.</p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="dep-cta">
+            <div class="dep-wrap dep-cta-inner">
+                <div>
+                    <h2>Let’s plan your next step.</h2>
+                    <p>Talk to our team about deposit options, current terms and the documents you may need.</p>
+                </div>
+                <div class="dep-cta-actions">
+                    <a class="dep-btn dep-btn-gold" href="../pages/contact.html#enquiry">Send an enquiry <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                    <a class="dep-btn dep-btn-outline" data-tel="phone"><i class="fa-solid fa-phone"></i><span
+                            data-config="phone">Call our team</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting started -->
+        <section class="dep-section white">
+            <div class="dep-wrap">
+                <div class="dep-section-head">
+                    <div>
+                        <p class="dep-kicker">Getting started</p>
+                        <h2 class="dep-title">Opening an account is straightforward.</h2>
+                    </div>
+                    <p class="dep-section-desc">Our team will guide you through the required steps and explain the
+                        details of your selected scheme.</p>
+                </div>
+                <div class="dep-steps">
+                    <article class="dep-step">
+                        <h3>Choose a deposit</h3>
+                        <p>Consider your saving goal, preferred deposit pattern and access requirements.</p>
+                    </article>
+                    <article class="dep-step">
+                        <h3>Share your details</h3>
+                        <p>Visit or contact the branch to understand eligibility and the documents required.</p>
+                    </article>
+                    <article class="dep-step">
+                        <h3>Complete the process</h3>
+                        <p>Submit the required forms and documents, then follow the team’s guidance to activate your
+                            account.</p>
+                    </article>
+                </div>
+                <p class="dep-note">Typical documents may include identity proof, address proof, photographs and PAN
+                    details, where applicable. The exact requirements depend on the account and current KYC rules;
+                    please confirm with the branch.</p>
+            </div>
+        </section>
+
+
+    </main>
+
+    <div id="site-footer"></div>
+    <noscript>
+        <p class="p-4 text-center">Please enable JavaScript for navigation. <a class="underline"
+                href="../index.html">Home</a></p>
+    </noscript>
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/components.js"></script>
+</body>
+
+</html>

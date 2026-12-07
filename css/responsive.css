@@ -1,0 +1,3 @@
+@media (max-width:374px){.container-x{padding-inline:1rem}.btn{width:100%;justify-content:center}h1{font-size:1.9rem!important}.brand-name{font-size:.85rem!important}}
+@media (min-width:1536px){.container-x{max-width:84rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal.pre{opacity:1;transform:none}}
