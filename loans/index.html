@@ -1,22 +1,1955 @@
 <!DOCTYPE html>
 <html lang="en" data-root="../">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loans | NEW BRAND NAME</title><meta name="description" content="Loan schemes for personal and business needs.">
-<link rel="icon" href="../assets/images/logo/logo.svg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loans | NEW BRAND NAME</title>
+    <meta name="description" content="Explore personal, business, property, vehicle and gold loan schemes.">
+
+    <link rel="icon" href="../assets/images/logo/logo.svg">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        /* =========================================
+           LOANS PAGE - UNIQUE DESIGN
+        ========================================= */
+
+        :root {
+            --loan-green: #173f38;
+            --loan-green-dark: #102f2a;
+            --loan-orange: #d99a48;
+            --loan-cream: #f6f4ed;
+            --loan-muted: #737d76;
+            --loan-border: #e6e8e1;
+        }
+
+        .loan-page {
+            overflow: hidden;
+            background: #fff;
+            color: #20332d;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .loan-page h1,
+        .loan-page h2,
+        .loan-page h3,
+        .loan-page h4 {
+            font-family: "Manrope", sans-serif;
+        }
+
+        .loan-container {
+            width: min(1160px, calc(100% - 44px));
+            margin-inline: auto;
+        }
+
+        .loan-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #a56f2e;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .loan-eyebrow::before {
+            content: "";
+            width: 25px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .loan-heading {
+            color: var(--loan-green);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.13;
+            letter-spacing: -.055em;
+        }
+
+        .loan-description {
+            color: var(--loan-muted);
+            font-size: .94rem;
+            line-height: 1.85;
+        }
+
+        /* HERO */
+        .loan-hero {
+            position: relative;
+            padding: 20px 0 38px;
+            background: var(--loan-cream);
+        }
+
+        .loan-breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            color: #78847b;
+            font-size: .76rem;
+        }
+
+        .loan-breadcrumb a {
+            color: var(--loan-green);
+        }
+
+        .loan-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .loan-hero-copy h1 {
+            max-width: 620px;
+            margin-top: 12px;
+            color: var(--loan-green);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -.07em;
+        }
+
+        .loan-hero-copy h1 span {
+            color: #bd813b;
+        }
+
+        .loan-hero-copy>p {
+            max-width: 490px;
+            margin-top: 16px;
+            color: #6f7b73;
+            font-size: .95rem;
+            line-height: 1.7;
+        }
+
+        .loan-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .loan-btn-primary,
+        .loan-btn-secondary {
+            display: inline-flex;
+            min-height: 45px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 19px;
+            border-radius: 5px;
+            font-size: .82rem;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .loan-btn-primary {
+            background: var(--loan-green);
+            color: #fff;
+        }
+
+        .loan-btn-primary:hover {
+            background: #24574b;
+            transform: translateY(-2px);
+        }
+
+        .loan-btn-secondary {
+            border: 1px solid #d7ddd4;
+            color: var(--loan-green);
+        }
+
+        .loan-btn-secondary:hover {
+            background: #fff;
+        }
+
+        .loan-hero-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            color: #778179;
+            font-size: .74rem;
+        }
+
+        .loan-hero-note i {
+            color: #a9773a;
+        }
+
+        /* Responsive spacing */
+        @media (max-width: 768px) {
+            .loan-hero {
+                padding: 18px 0 28px;
+            }
+
+            .loan-breadcrumb {
+                margin-bottom: 20px;
+            }
+
+            .loan-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .loan-hero-copy h1 {
+                font-size: clamp(2.4rem, 9vw, 3.5rem);
+            }
+
+            .loan-hero-copy>p {
+                margin-top: 13px;
+            }
+
+            .loan-hero-actions {
+                margin-top: 19px;
+            }
+
+            .loan-hero-note {
+                margin-top: 18px;
+            }
+        }
+
+        /* HERO APPLICATION VISUAL */
+
+        .loan-visual {
+            position: relative;
+            min-height: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loan-visual-shape {
+            position: absolute;
+            width: 370px;
+            height: 370px;
+            border-radius: 50%;
+            background: #e5e9dc;
+        }
+
+        .loan-application {
+            position: relative;
+            z-index: 2;
+            width: min(340px, 85%);
+            padding: 27px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 25px 70px rgba(31, 59, 48, .13);
+            transform: rotate(-3deg);
+        }
+
+        .loan-app-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 19px;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .loan-app-logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--loan-green);
+            font-family: "Manrope", sans-serif;
+            font-size: .78rem;
+            font-weight: 800;
+        }
+
+        .loan-app-logo i {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 8px;
+            background: #eaf0e8;
+            color: var(--loan-green);
+        }
+
+        .loan-app-tag {
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: #f8f1e6;
+            color: #a77535;
+            font-size: .62rem;
+            font-weight: 700;
+        }
+
+        .loan-app-title {
+            margin-top: 24px;
+            color: var(--loan-green);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .loan-app-subtitle {
+            margin-top: 5px;
+            color: #879088;
+            font-size: .72rem;
+        }
+
+        .loan-app-field {
+            margin-top: 19px;
+        }
+
+        .loan-app-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #65736a;
+            font-size: .67rem;
+            font-weight: 700;
+        }
+
+        .loan-app-input {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 42px;
+            padding: 0 12px;
+            border: 1px solid #e8ece6;
+            border-radius: 6px;
+            color: #45564b;
+            font-size: .75rem;
+        }
+
+        .loan-app-input i {
+            color: #a4afa4;
+        }
+
+        .loan-app-progress {
+            height: 5px;
+            margin-top: 23px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #edf0e9;
+        }
+
+        .loan-app-progress span {
+            display: block;
+            width: 65%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--loan-orange);
+        }
+
+        .loan-app-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: #929b93;
+            font-size: .62rem;
+        }
+
+        .loan-floating-card {
+            position: absolute;
+            z-index: 3;
+            right: -8px;
+            bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 18px;
+            border-radius: 9px;
+            background: var(--loan-green);
+            color: #fff;
+            box-shadow: 0 15px 35px rgba(20, 54, 44, .2);
+        }
+
+        .loan-floating-icon {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .12);
+            color: #e7b873;
+        }
+
+        .loan-floating-card small {
+            display: block;
+            color: #c1d0c7;
+            font-size: .62rem;
+        }
+
+        .loan-floating-card strong {
+            display: block;
+            margin-top: 3px;
+            font-size: .88rem;
+        }
+
+        .loan-visual-stamp {
+            position: absolute;
+            top: 32px;
+            left: 0;
+            z-index: 3;
+            display: grid;
+            width: 88px;
+            height: 88px;
+            place-items: center;
+            border: 1px solid #d9c49e;
+            border-radius: 50%;
+            color: #a9773a;
+            font-size: .64rem;
+            font-weight: 800;
+            line-height: 1.5;
+            text-align: center;
+            transform: rotate(-12deg);
+        }
+
+        /* QUICK STATS */
+
+        .loan-stats {
+            position: relative;
+            z-index: 4;
+            margin-top: -1px;
+            background: var(--loan-green);
+        }
+
+        .loan-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 27px 0;
+        }
+
+        .loan-stat {
+            padding: 5px 28px;
+            border-right: 1px solid rgba(255, 255, 255, .17);
+        }
+
+        .loan-stat:first-child {
+            padding-left: 0;
+        }
+
+        .loan-stat:last-child {
+            border: 0;
+        }
+
+        .loan-stat strong {
+            display: block;
+            color: #fff;
+            font-family: "Manrope", sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+        }
+
+        .loan-stat span {
+            display: block;
+            margin-top: 5px;
+            color: #c1d1c8;
+            font-size: .72rem;
+        }
+
+        /* LOAN CATEGORY EXPLORER */
+
+        .loan-explorer {
+            padding: 30px 0 35px;
+            background: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .loan-explorer {
+                padding: 25px 0 30px;
+            }
+        }
+
+        .loan-explorer-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 42px;
+        }
+
+        .loan-explorer-head .loan-description {
+            max-width: 380px;
+        }
+
+        .loan-category-layout {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 18px;
+        }
+
+        .loan-category-main {
+            position: relative;
+            min-height: 370px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            padding: 32px;
+            border-radius: 12px;
+            background: #eaf0e8;
+        }
+
+        .loan-category-main::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            bottom: -125px;
+            width: 330px;
+            height: 330px;
+            border: 1px solid rgba(23, 63, 56, .13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(23, 63, 56, .035), 0 0 0 70px rgba(23, 63, 56, .025);
+        }
+
+        .loan-category-main .loan-category-icon {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            width: 57px;
+            height: 57px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--loan-green);
+            color: #fff;
+            font-size: 1.35rem;
+        }
+
+        .loan-category-main h3 {
+            position: relative;
+            z-index: 1;
+            max-width: 330px;
+            margin-top: 55px;
+            color: var(--loan-green);
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -.05em;
+        }
+
+        .loan-category-main p {
+            position: relative;
+            z-index: 1;
+            max-width: 350px;
+            margin-top: 12px;
+            color: #66756a;
+            font-size: .84rem;
+            line-height: 1.8;
+        }
+
+        .loan-category-link {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            margin-top: 20px;
+            color: var(--loan-green);
+            font-size: .8rem;
+            font-weight: 800;
+        }
+
+        .loan-category-link i {
+            transition: transform .25s ease;
+        }
+
+        .loan-category-link:hover i {
+            transform: translateX(5px);
+        }
+
+        .loan-category-side {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .loan-mini-card {
+            position: relative;
+            display: flex;
+            min-height: 176px;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 23px;
+            border: 1px solid var(--loan-border);
+            border-radius: 10px;
+            background: #fff;
+            transition: .25s ease;
+        }
+
+        .loan-mini-card:hover {
+            border-color: #b7c6b8;
+            box-shadow: 0 12px 30px rgba(28, 59, 45, .07);
+            transform: translateY(-4px);
+        }
+
+        .loan-mini-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 9px;
+            background: #f1f3ec;
+            color: var(--loan-green);
+            font-size: 1rem;
+        }
+
+        .loan-mini-card h3 {
+            margin-top: 22px;
+            color: var(--loan-green);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .loan-mini-card p {
+            margin-top: 5px;
+            color: var(--loan-muted);
+            font-size: .73rem;
+            line-height: 1.65;
+        }
+
+        .loan-mini-arrow {
+            position: absolute;
+            top: 23px;
+            right: 22px;
+            color: #9aab9b;
+            font-size: .9rem;
+        }
+
+        .loan-extra-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 18px;
+            padding: 21px 25px;
+            border: 1px solid #eadfc9;
+            border-radius: 10px;
+            background: #fbf7ef;
+        }
+
+        .loan-extra-card h3 {
+            color: #76562d;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .loan-extra-card p {
+            margin-top: 4px;
+            color: #8a806d;
+            font-size: .75rem;
+        }
+
+        .loan-extra-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+            color: #93652f;
+            font-size: .78rem;
+            font-weight: 800;
+        }
+
+        /* LOAN SNAPSHOT */
+
+        .loan-snapshot {
+            padding: 30px 0 35px;
+            background: var(--loan-cream);
+        }
+
+        .loan-snapshot-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .loan-snapshot-head p {
+            max-width: 390px;
+        }
+
+        .loan-table-wrap {
+            overflow-x: auto;
+            border: 1px solid #e5e7df;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .loan-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        .loan-table th {
+            padding: 17px 21px;
+            background: #edf0e8;
+            color: #66756a;
+            font-size: .7rem;
+            font-weight: 800;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .loan-table td {
+            padding: 18px 21px;
+            border-top: 1px solid #edf0eb;
+            color: #65736a;
+            font-size: .79rem;
+        }
+
+        .loan-table td:first-child {
+            color: var(--loan-green);
+            font-weight: 800;
+        }
+
+        .loan-table td strong {
+            color: var(--loan-green);
+            font-weight: 800;
+        }
+
+        .loan-table-note {
+            margin-top: 13px;
+            color: #929a91;
+            font-size: .68rem;
+            line-height: 1.7;
+        }
+
+        /* HOW IT WORKS */
+        .loan-process {
+            padding: 35px 0 40px;
+            background: #fff;
+        }
+
+        .loan-process-heading {
+            max-width: 610px;
+            margin-bottom: 28px;
+        }
+
+        .loan-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .loan-process-step {
+            position: relative;
+            padding: 0 18px;
+            border-left: 1px solid #e5e9e3;
+        }
+
+        .loan-process-step:first-child {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .loan-process-number {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border: 1px solid #dce5dc;
+            border-radius: 50%;
+            background: #f4f6f0;
+            color: #9a6b32;
+            font-family: "Manrope", sans-serif;
+            font-size: .75rem;
+            font-weight: 800;
+        }
+
+        .loan-process-step h3 {
+            margin-top: 14px;
+            color: var(--loan-green);
+            font-size: .95rem;
+            font-weight: 800;
+        }
+
+        .loan-process-step p {
+            margin-top: 6px;
+            color: var(--loan-muted);
+            font-size: .75rem;
+            line-height: 1.65;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .loan-process {
+                padding: 28px 0 32px;
+            }
+
+            .loan-process-heading {
+                margin-bottom: 22px;
+            }
+
+            .loan-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px 16px;
+            }
+
+            .loan-process-step {
+                padding: 0 12px;
+            }
+
+            .loan-process-step:nth-child(odd) {
+                padding-left: 0;
+                border-left: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .loan-process-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .loan-process-step {
+                padding: 0;
+                border-left: 0;
+            }
+        }
+
+        /* ELIGIBILITY */
+        .loan-eligibility {
+            padding: 35px 0 40px;
+            background: #f1f3ed;
+        }
+
+        .loan-eligibility-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .loan-eligibility-visual {
+            position: relative;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loan-eligibility-circle {
+            width: 210px;
+            height: 210px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #dce6d9;
+            color: var(--loan-green);
+            font-size: 4.8rem;
+        }
+
+        .loan-eligibility-label {
+            position: absolute;
+            right: 0;
+            bottom: 20px;
+            padding: 12px 16px;
+            border-radius: 7px;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(28, 59, 45, .08);
+        }
+
+        .loan-eligibility-label strong {
+            display: block;
+            color: var(--loan-green);
+            font-size: .95rem;
+        }
+
+        .loan-eligibility-label span {
+            display: block;
+            margin-top: 3px;
+            color: #89948a;
+            font-size: .63rem;
+        }
+
+        .loan-check-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .loan-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 11px;
+            border: 1px solid #e2e8df;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, .65);
+            color: #647168;
+            font-size: .73rem;
+            line-height: 1.5;
+        }
+
+        .loan-check-item i {
+            margin-top: 3px;
+            color: #9b713e;
+        }
+
+        .loan-eligibility-note {
+            margin-top: 12px;
+            color: #929b91;
+            font-size: .66rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .loan-eligibility {
+                padding: 28px 0 32px;
+            }
+
+            .loan-eligibility-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .loan-eligibility-visual {
+                min-height: 220px;
+            }
+
+            .loan-eligibility-circle {
+                width: 175px;
+                height: 175px;
+                font-size: 4rem;
+            }
+
+            .loan-eligibility-label {
+                right: 5px;
+                bottom: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .loan-check-list {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+
+        /* FAQ */
+
+        .loan-faq {
+            padding: 85px 0;
+            background: #fff;
+        }
+
+        .loan-faq-layout {
+            display: grid;
+            grid-template-columns: .75fr 1.25fr;
+            gap: 70px;
+        }
+
+        .loan-faq-intro {
+            position: sticky;
+            top: 35px;
+            align-self: start;
+        }
+
+        .loan-faq-intro .loan-description {
+            margin-top: 15px;
+        }
+
+        .loan-faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .loan-faq-item {
+            overflow: hidden;
+            border: 1px solid #e7eae4;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .loan-faq-question {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 19px 21px;
+            border: 0;
+            background: transparent;
+            color: var(--loan-green);
+            cursor: pointer;
+            font-family: "Manrope", sans-serif;
+            font-size: .84rem;
+            font-weight: 800;
+            text-align: left;
+        }
+
+        .loan-faq-question i {
+            color: #a77a43;
+            transition: transform .25s ease;
+        }
+
+        .loan-faq-answer {
+            display: none;
+            padding: 0 21px 19px;
+            color: #778179;
+            font-size: .78rem;
+            line-height: 1.8;
+        }
+
+        .loan-faq-item.active .loan-faq-answer {
+            display: block;
+        }
+
+        .loan-faq-item.active .loan-faq-question i {
+            transform: rotate(45deg);
+        }
+
+        /* CTA */
+
+        .loan-cta {
+            position: relative;
+            overflow: hidden;
+            padding: 35px 0 30px;
+            background: var(--loan-green-dark);
+        }
+
+        .loan-cta::after {
+            content: "";
+            position: absolute;
+            top: -140px;
+            right: 8%;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, .025),
+                0 0 0 70px rgba(255, 255, 255, .02);
+        }
+
+        .loan-cta-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .loan-cta h2 {
+            max-width: 590px;
+            color: #fff;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -.045em;
+        }
+
+        .loan-cta p {
+            margin-top: 8px;
+            color: #c2d0c8;
+            font-size: .8rem;
+            line-height: 1.6;
+        }
+
+        .loan-cta .loan-btn-primary {
+            flex-shrink: 0;
+            min-height: 44px;
+            background: var(--loan-orange);
+            color: #1e342c;
+        }
+
+        .loan-cta .loan-btn-primary:hover {
+            background: #e9b66f;
+        }
+
+        .loan-disclaimer {
+            margin-top: 16px;
+            color: #9aafa3;
+            font-size: .63rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .loan-cta {
+                padding: 28px 0 24px;
+            }
+
+            .loan-cta-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .loan-cta h2 {
+                font-size: 1.8rem;
+            }
+
+            .loan-cta p {
+                margin-top: 7px;
+            }
+
+            .loan-disclaimer {
+                margin-top: 13px;
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .loan-hero-grid {
+                gap: 25px;
+            }
+
+            .loan-category-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-category-main {
+                min-height: 300px;
+            }
+
+            .loan-eligibility-grid {
+                gap: 35px;
+            }
+
+            .loan-faq-layout {
+                gap: 35px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .loan-container {
+                width: min(100% - 32px, 560px);
+            }
+
+            .loan-hero {
+                padding: 24px 0 45px;
+            }
+
+            .loan-breadcrumb {
+                margin-bottom: 20px;
+            }
+
+            .loan-hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-hero-copy h1 {
+                font-size: clamp(2.7rem, 12vw, 4rem);
+            }
+
+            .loan-visual {
+                min-height: 390px;
+                margin-top: 5px;
+            }
+
+            .loan-visual-shape {
+                width: 300px;
+                height: 300px;
+            }
+
+            .loan-floating-card {
+                right: 0;
+                bottom: 28px;
+            }
+
+            .loan-visual-stamp {
+                top: 5px;
+            }
+
+            .loan-stats-grid {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 22px;
+            }
+
+            .loan-stat {
+                padding: 5px 15px;
+            }
+
+            .loan-stat:nth-child(2) {
+                border-right: 0;
+            }
+
+            .loan-stat:nth-child(3) {
+                padding-left: 0;
+            }
+
+            .loan-stat strong {
+                font-size: 1.4rem;
+            }
+
+            .loan-explorer,
+            .loan-process,
+            .loan-faq {
+                padding: 65px 0;
+            }
+
+            .loan-explorer-head,
+            .loan-snapshot-head {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .loan-category-side {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .loan-mini-card {
+                min-height: 160px;
+                padding: 17px;
+            }
+
+            .loan-mini-card h3 {
+                font-size: .88rem;
+            }
+
+            .loan-mini-card p {
+                font-size: .69rem;
+            }
+
+            .loan-extra-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .loan-snapshot {
+                padding: 65px 0;
+            }
+
+            .loan-process-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 15px;
+            }
+
+            .loan-process-step {
+                padding: 0 0 0 15px;
+            }
+
+            .loan-process-step:nth-child(odd) {
+                padding-left: 0;
+                border-left: 0;
+            }
+
+            .loan-eligibility {
+                padding: 65px 0;
+            }
+
+            .loan-eligibility-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .loan-eligibility-visual {
+                min-height: 250px;
+            }
+
+            .loan-eligibility-circle {
+                width: 210px;
+                height: 210px;
+                font-size: 4.5rem;
+            }
+
+            .loan-eligibility-label {
+                right: 5px;
+                bottom: 5px;
+            }
+
+            .loan-check-list {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-faq-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .loan-faq-intro {
+                position: static;
+            }
+
+            .loan-cta {
+                padding: 55px 0;
+            }
+
+            .loan-cta-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 390px) {
+            .loan-category-side {
+                grid-template-columns: 1fr;
+            }
+
+            .loan-mini-card {
+                min-height: 140px;
+            }
+
+            .loan-hero-actions {
+                flex-direction: column;
+            }
+
+            .loan-hero-actions a {
+                width: 100%;
+            }
+        }
+
+        /* =========================================
+   FIX: PAGE SCROLLING
+========================================= */
+
+        html {
+            height: auto !important;
+            overflow-y: auto !important;
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body.loan-page {
+            height: auto !important;
+            min-height: 100vh;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            position: relative !important;
+        }
+
+        body.loan-page main {
+            overflow: visible !important;
+        }
+
+        .loan-page section {
+            position: relative;
+        }
+
+        /* Avoid reveal animation hiding sections */
+        .loan-page .reveal,
+        .loan-page .loan-reveal {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+        }
+
+        /* Keep the page scrollable if shared scripts lock scrolling */
+        body.loan-page.menu-open {
+            overflow-y: auto !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
 </head>
-<body>
-<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[80] focus:bg-white focus:p-3">Skip to content</a>
-<div id="site-header"></div>
-<main id="main">
-<section class="dark-band"><div class="container-x grid items-center gap-10 py-14 lg:grid-cols-12"><div class="lg:col-span-7"><nav aria-label="Breadcrumb" class="mb-6 text-sm"><ol class="flex flex-wrap gap-2"><li><a class="underline" href="../index.html">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Loans</li></ol></nav><h1 class="h1">Assistance for the next step</h1><p class="lead mt-5 max-w-xl">Credit for households, traders and small enterprises, assessed responsibly.</p></div><img class="lg:col-span-5 w-full rounded-t-[8rem] rounded-b-3xl aspect-[4/3] object-cover" src="../assets/images/loans/hero.svg" alt=""></div></section><section class="section "><div class="container-x reveal"><p class="eyebrow">Loan schemes</p><h2 class="h2">Find the right support</h2><div class="mt-10 grid gap-5 lg:grid-cols-2"><a href="personal-loan.html" class="card flex items-start gap-5"><span class="icon"><i class="fa-solid fa-user"></i></span><span><h3 class="text-xl">Personal Loan</h3><span class="block muted mt-1">Financial assistance for planned or unexpected personal needs.</span><span class="block mt-2 text-sm font-semibold">For: Education, medical, family functions and other lawful personal needs</span></span></a><a href="business-loan.html" class="card flex items-start gap-5"><span class="icon"><i class="fa-solid fa-store"></i></span><span><h3 class="text-xl">Business Loan</h3><span class="block muted mt-1">Support for traders, contractors and small entrepreneurs to run and grow their work.</span><span class="block mt-2 text-sm font-semibold">For: Working capital, equipment and business expansion</span></span></a><a href="property-loan.html" class="card flex items-start gap-5"><span class="icon"><i class="fa-solid fa-house"></i></span><span><h3 class="text-xl">Property Loan</h3><span class="block muted mt-1">Assistance connected with property purchase, construction, repair, or borrowing against property.</span><span class="block mt-2 text-sm font-semibold">For: Property-related needs as permitted by policy</span></span></a><a href="vehicle-loan.html" class="card flex items-start gap-5"><span class="icon"><i class="fa-solid fa-car"></i></span><span><h3 class="text-xl">Vehicle Loan</h3><span class="block muted mt-1">Finance towards a two-wheeler, car or commercial vehicle.</span><span class="block mt-2 text-sm font-semibold">For: Purchase of a vehicle for personal or business use</span></span></a><a href="gold-loan.html" class="card flex items-start gap-5"><span class="icon"><i class="fa-solid fa-ring"></i></span><span><h3 class="text-xl">Gold Loan</h3><span class="block muted mt-1">Raise funds against gold ornaments without selling them.</span><span class="block mt-2 text-sm font-semibold">For: Short-term personal or business needs</span></span></a><a href="suvarna-sanchay.html" class="card flex items-start gap-5"><span class="icon"><i class="fa-solid fa-gem"></i></span><span><h3 class="text-xl">Suvarna Sanchay Yojana</h3><span class="block muted mt-1">Suvarna Sanchay Yojana is a scheme offered by the society. Its official description is awaited.</span><span class="block mt-2 text-sm font-semibold">For: [Official purpose of the scheme to be provided]</span></span></a></div></div></section><section class="section bg-white"><div class="container-x reveal"><p class="eyebrow">Before you apply</p><h2 class="h2">General eligibility</h2><div class="mt-6 max-w-2xl"><ul class="check"><li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Membership of the society, as per bye-laws</span></li><li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Complete KYC documents</span></li><li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Ability to repay, and security or guarantors where required</span></li></ul></div><p class="tbc">Indicative information. The institution must confirm eligibility, documents and terms before publication.</p></div></section><section class="dark-band"><div class="container-x py-14 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"><div><h2 class="h2">Let us talk about your plans</h2><p class="lead mt-2">Our team will explain current terms and the documents you need.</p></div><div class="flex flex-wrap gap-3"><a class="btn btn-accent" href="../pages/contact.html#enquiry">Send an enquiry</a><a class="btn btn-ghost" data-tel="phone"><i class="fa-solid fa-phone"></i> <span data-config="phone"></span></a></div></div></section>
-</main>
-<div id="site-footer"></div>
-<noscript><p class="p-4 text-center">Please enable JavaScript for navigation. <a class="underline" href="../index.html">Home</a></p></noscript>
-<script src="../js/config.js"></script><script src="../js/main.js"></script><script src="../js/navigation.js"></script><script src="../js/language.js"></script><script src="../js/components.js"></script>
+
+<body class="loan-page">
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[80] focus:bg-white focus:p-3">
+        Skip to content
+    </a>
+
+    <div id="site-header"></div>
+
+    <main id="main">
+
+        <!-- HERO -->
+        <section class="loan-hero">
+            <div class="loan-container">
+
+                <nav aria-label="Breadcrumb" class="loan-breadcrumb">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <span aria-current="page">Loans</span>
+                </nav>
+
+                <div class="loan-hero-grid">
+
+                    <div class="loan-hero-copy">
+                        <span class="loan-eyebrow">Credit that moves you forward</span>
+
+                        <h1>
+                            Your plans deserve a <span>strong start.</span>
+                        </h1>
+
+                        <p>
+                            From everyday requirements to important milestones,
+                            explore loan options designed around personal needs,
+                            businesses and growing ambitions.
+                        </p>
+
+                        <div class="loan-hero-actions">
+                            <a href="#loan-options" class="loan-btn-primary">
+                                Explore loan schemes
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                            <a href="../pages/contact.html#enquiry" class="loan-btn-secondary">
+                                Talk to our team
+                            </a>
+                        </div>
+
+                        <div class="loan-hero-note">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Loans are subject to eligibility, assessment and society policy.</span>
+                        </div>
+                    </div>
+
+                    <!-- CSS APPLICATION ILLUSTRATION -->
+                    <div class="loan-visual">
+
+                        <div class="loan-visual-shape"></div>
+
+                        <div class="loan-visual-stamp">
+                            PLAN<br>WITH<br>CONFIDENCE
+                        </div>
+
+                        <div class="loan-application">
+
+                            <div class="loan-app-top">
+                                <div class="loan-app-logo">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    <span>LOAN REQUEST</span>
+                                </div>
+                                <span class="loan-app-tag">APPLICATION</span>
+                            </div>
+
+                            <h3 class="loan-app-title">A step towards your goal.</h3>
+                            <p class="loan-app-subtitle">Illustrative loan application preview</p>
+
+                            <div class="loan-app-field">
+                                <label>LOAN CATEGORY</label>
+                                <div class="loan-app-input">
+                                    <span>Personal Loan</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                            </div>
+
+                            <div class="loan-app-field">
+                                <label>REQUIRED AMOUNT</label>
+                                <div class="loan-app-input">
+                                    <strong>₹ 2,00,000</strong>
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                                </div>
+                            </div>
+
+                            <div class="loan-app-field">
+                                <label>PREFERRED TENURE</label>
+                                <div class="loan-app-input">
+                                    <span>24 Months</span>
+                                    <i class="fa-regular fa-calendar"></i>
+                                </div>
+                            </div>
+
+                            <div class="loan-app-progress">
+                                <span></span>
+                            </div>
+
+                            <div class="loan-app-footer">
+                                <span>Application preview</span>
+                                <span>Step 2 of 3</span>
+                            </div>
+
+                        </div>
+
+                        <div class="loan-floating-card">
+                            <div class="loan-floating-icon">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <div>
+                                <small>Flexible loan options</small>
+                                <strong>Built around your needs</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LOAN CATEGORY EXPLORER -->
+        <section class="loan-explorer" id="loan-options">
+            <div class="loan-container">
+
+                <div class="loan-explorer-head">
+                    <div>
+                        <span class="loan-eyebrow">Explore your options</span>
+                        <h2 class="loan-heading mt-4">One goal at a time.<br>One suitable solution.</h2>
+                    </div>
+
+                    <p class="loan-description">
+                        Explore the available loan categories and find the type
+                        of financial assistance that aligns with your requirement.
+                    </p>
+                </div>
+
+                <div class="loan-category-layout">
+
+                    <!-- FEATURED PERSONAL LOAN -->
+                    <article class="loan-category-main">
+
+                        <div>
+                            <span class="loan-category-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <h3>Personal Loan</h3>
+
+                            <p>
+                                Financial assistance for planned and unexpected
+                                personal expenses, family requirements and important
+                                life events.
+                            </p>
+                        </div>
+
+                        <a href="personal-loan.html" class="loan-category-link">
+                            Explore personal loan
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+                    <!-- OTHER LOAN TYPES -->
+                    <div class="loan-category-side">
+
+                        <a href="business-loan.html" class="loan-mini-card">
+                            <span class="loan-mini-icon">
+                                <i class="fa-solid fa-store"></i>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square loan-mini-arrow"></i>
+                            <div>
+                                <h3>Business Loan</h3>
+                                <p>Working capital, equipment and business growth.</p>
+                            </div>
+                        </a>
+
+                        <a href="property-loan.html" class="loan-mini-card">
+                            <span class="loan-mini-icon">
+                                <i class="fa-solid fa-house"></i>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square loan-mini-arrow"></i>
+                            <div>
+                                <h3>Property Loan</h3>
+                                <p>Property purchase, construction and related needs.</p>
+                            </div>
+                        </a>
+
+                        <a href="vehicle-loan.html" class="loan-mini-card">
+                            <span class="loan-mini-icon">
+                                <i class="fa-solid fa-car"></i>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square loan-mini-arrow"></i>
+                            <div>
+                                <h3>Vehicle Loan</h3>
+                                <p>Finance for personal or commercial vehicles.</p>
+                            </div>
+                        </a>
+
+                        <a href="gold-loan.html" class="loan-mini-card">
+                            <span class="loan-mini-icon">
+                                <i class="fa-solid fa-coins"></i>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square loan-mini-arrow"></i>
+                            <div>
+                                <h3>Gold Loan</h3>
+                                <p>Funds against eligible gold ornaments.</p>
+                            </div>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- SPECIAL SCHEME -->
+                <div class="loan-extra-card">
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-gem mr-2"></i>
+                            Suvarna Sanchay Yojana
+                        </h3>
+                        <p>
+                            Discover the society's special scheme. Official details
+                            and eligibility are to be confirmed.
+                        </p>
+                    </div>
+
+                    <a href="suvarna-sanchay.html">
+                        View scheme <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LOAN SNAPSHOT / DUMMY DATA -->
+        <section class="loan-snapshot">
+            <div class="loan-container">
+
+                <div class="loan-snapshot-head">
+                    <div>
+                        <span class="loan-eyebrow">At a glance</span>
+                        <h2 class="loan-heading mt-4">A quick look at loan options.</h2>
+                    </div>
+
+                    <p class="loan-description">
+                        A simple comparison of sample loan amounts and repayment
+                        periods to help you understand the available categories.
+                    </p>
+                </div>
+
+                <div class="loan-table-wrap">
+                    <table class="loan-table">
+                        <thead>
+                            <tr>
+                                <th>Loan category</th>
+                                <th>Sample amount</th>
+                                <th>Sample tenure</th>
+                                <th>Sample interest</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Personal Loan</td>
+                                <td><strong>₹10,000 – ₹5 lakh</strong></td>
+                                <td>12 – 36 months</td>
+                                <td>11.00% p.a.</td>
+                            </tr>
+
+                            <tr>
+                                <td>Business Loan</td>
+                                <td><strong>₹50,000 – ₹10 lakh</strong></td>
+                                <td>12 – 60 months</td>
+                                <td>12.00% p.a.</td>
+                            </tr>
+
+                            <tr>
+                                <td>Property Loan</td>
+                                <td><strong>₹1 lakh – ₹25 lakh</strong></td>
+                                <td>24 – 120 months</td>
+                                <td>10.50% p.a.</td>
+                            </tr>
+
+                            <tr>
+                                <td>Vehicle Loan</td>
+                                <td><strong>₹25,000 – ₹8 lakh</strong></td>
+                                <td>12 – 60 months</td>
+                                <td>10.75% p.a.</td>
+                            </tr>
+
+                            <tr>
+                                <td>Gold Loan</td>
+                                <td><strong>₹10,000 – ₹5 lakh</strong></td>
+                                <td>6 – 24 months</td>
+                                <td>10.00% p.a.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW TO APPLY -->
+        <section class="loan-process">
+            <div class="loan-container">
+
+                <div class="loan-process-heading">
+                    <span class="loan-eyebrow">The application journey</span>
+                    <h2 class="loan-heading mt-4">A clear path from enquiry to decision.</h2>
+                    <p class="loan-description mt-4">
+                        Our team can guide you through the basic steps involved
+                        in understanding and applying for a loan.
+                    </p>
+                </div>
+
+                <div class="loan-process-grid">
+
+                    <div class="loan-process-step">
+                        <span class="loan-process-number">01</span>
+                        <h3>Share your requirement</h3>
+                        <p>Tell us the purpose, estimated amount and preferred loan category.</p>
+                    </div>
+
+                    <div class="loan-process-step">
+                        <span class="loan-process-number">02</span>
+                        <h3>Check eligibility</h3>
+                        <p>Our team explains the applicable membership and eligibility conditions.</p>
+                    </div>
+
+                    <div class="loan-process-step">
+                        <span class="loan-process-number">03</span>
+                        <h3>Submit documents</h3>
+                        <p>Provide the required KYC, income and supporting documents.</p>
+                    </div>
+
+                    <div class="loan-process-step">
+                        <span class="loan-process-number">04</span>
+                        <h3>Assessment and decision</h3>
+                        <p>The application is reviewed as per the society's applicable policy.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA -->
+        <section class="loan-cta">
+            <div class="loan-container">
+
+                <div class="loan-cta-inner">
+
+                    <div>
+                        <span class="loan-eyebrow" style="color:#e2b875;">Let's take the next step</span>
+
+                        <h2 class="mt-4">
+                            Have a plan in mind? Let's discuss your loan requirements.
+                        </h2>
+
+                        <p>
+                            Connect with our team to understand the available schemes,
+                            eligibility and current terms.
+                        </p>
+
+                        <p class="loan-disclaimer">
+                            Loan sanction and disbursement are subject to applicable
+                            policies, verification and approval.
+                        </p>
+                    </div>
+
+                    <a href="../pages/contact.html?product=Loan#enquiry" class="loan-btn-primary">
+                        Send an enquiry
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ELIGIBILITY -->
+        <section class="loan-eligibility">
+            <div class="loan-container">
+
+                <div class="loan-eligibility-grid">
+
+                    <div class="loan-eligibility-visual">
+                        <div class="loan-eligibility-circle">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                        </div>
+
+                        <div class="loan-eligibility-label">
+                            <strong>Ready to begin?</strong>
+                            <span>Keep your documents prepared</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="loan-eyebrow">Before you apply</span>
+                        <h2 class="loan-heading mt-4">A few things to keep in mind.</h2>
+
+                        <p class="loan-description mt-4">
+                            The exact requirements may differ by loan category.
+                            These are general points to help you prepare before
+                            speaking with our team.
+                        </p>
+
+                        <div class="loan-check-list">
+
+                            <div class="loan-check-item">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Society membership as per applicable bye-laws</span>
+                            </div>
+
+                            <div class="loan-check-item">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Valid identity and address proof</span>
+                            </div>
+
+                            <div class="loan-check-item">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Income or business-related documents</span>
+                            </div>
+
+                            <div class="loan-check-item">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Repayment capacity assessment</span>
+                            </div>
+
+                            <div class="loan-check-item">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Guarantor or security, wherever required</span>
+                            </div>
+
+                            <div class="loan-check-item">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Completed application and supporting papers</span>
+                            </div>
+
+                        </div>
+
+                        <p class="loan-eligibility-note">
+                            This is a general checklist, not a final list of required
+                            documents. Requirements are subject to the relevant loan scheme.
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="loan-faq">
+            <div class="loan-container">
+
+                <div class="loan-faq-layout">
+
+                    <div class="loan-faq-intro">
+                        <span class="loan-eyebrow">Need clarity?</span>
+                        <h2 class="loan-heading mt-4">Frequently asked questions.</h2>
+                        <p class="loan-description">
+                            A few helpful answers before you take the next step.
+                            Contact our team for scheme-specific information.
+                        </p>
+                    </div>
+
+                    <div class="loan-faq-list">
+
+                        <article class="loan-faq-item active">
+                            <button class="loan-faq-question" aria-expanded="true">
+                                Who can apply for a loan?
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="loan-faq-answer">
+                                Applicants who meet the society's membership,
+                                eligibility and scheme-specific requirements may apply.
+                                Final approval is subject to assessment.
+                            </div>
+                        </article>
+
+                        <article class="loan-faq-item">
+                            <button class="loan-faq-question" aria-expanded="false">
+                                What documents are generally required?
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="loan-faq-answer">
+                                Common documents may include identity and address proof,
+                                PAN or Form 60, photographs, income proof and other
+                                supporting documents depending on the loan category.
+                            </div>
+                        </article>
+
+                        <article class="loan-faq-item">
+                            <button class="loan-faq-question" aria-expanded="false">
+                                How is the loan amount decided?
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="loan-faq-answer">
+                                The amount may depend on the applicant's repayment
+                                capacity, income, security, guarantors and the applicable
+                                loan scheme.
+                            </div>
+                        </article>
+
+                        <article class="loan-faq-item">
+                            <button class="loan-faq-question" aria-expanded="false">
+                                Can I enquire before applying?
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="loan-faq-answer">
+                                Yes. You can contact the society to understand the
+                                available loan categories, current terms and documents
+                                required before submitting an application.
+                            </div>
+                        </article>
+
+                        <article class="loan-faq-item">
+                            <button class="loan-faq-question" aria-expanded="false">
+                                Are the displayed interest rates final?
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <div class="loan-faq-answer">
+                                No. The figures on this page are illustrative placeholders.
+                                Please contact the society for the approved interest rates
+                                and applicable terms.
+                            </div>
+                        </article>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <div id="site-footer"></div>
+
+    <noscript>
+        <p class="p-4 text-center">
+            Please enable JavaScript for navigation.
+            <a class="underline" href="../index.html">Home</a>
+        </p>
+    </noscript>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/language.js"></script>
+    <script src="../js/components.js"></script>
+
+    <script>
+        /* =========================================
+           LOANS PAGE INTERACTIONS
+        ========================================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // FAQ accordion
+            const faqItems = document.querySelectorAll(".loan-faq-item");
+
+            faqItems.forEach(function (item) {
+                const button = item.querySelector(".loan-faq-question");
+
+                button.addEventListener("click", function () {
+                    const wasActive = item.classList.contains("active");
+
+                    faqItems.forEach(function (faq) {
+                        faq.classList.remove("active");
+                        faq.querySelector(".loan-faq-question")
+                            .setAttribute("aria-expanded", "false");
+                    });
+
+                    if (!wasActive) {
+                        item.classList.add("active");
+                        button.setAttribute("aria-expanded", "true");
+                    }
+                });
+            });
+
+            // Smooth scroll for loan options link
+            document.querySelectorAll('a[href="#loan-options"]').forEach(function (link) {
+                link.addEventListener("click", function (event) {
+                    const target = document.getElementById("loan-options");
+
+                    if (target) {
+                        event.preventDefault();
+                        target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+                    }
+                });
+            });
+
+        });
+    </script>
+
 </body>
+
 </html>
