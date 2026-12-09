@@ -31,7 +31,7 @@
         }
 
         .loan-page {
-            overflow: hidden;
+            overflow: clip;
             background: #fff;
             color: #20332d;
             font-family: "DM Sans", sans-serif;
@@ -1310,8 +1310,8 @@
         body.loan-page {
             height: auto !important;
             min-height: 100vh;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
+            overflow-x: clip !important;
+            overflow-y: visible !important;
             position: relative !important;
         }
 
@@ -1886,6 +1886,10 @@
         </section>
 
 
+        <!-- Dynamic Loan Product Details -->
+        <div id="loan-detail-view" hidden></div>
+
+
     </main>
 
     <div id="site-footer"></div>
@@ -1902,6 +1906,11 @@
     <script src="../js/navigation.js"></script>
     <script src="../js/language.js"></script>
     <script src="../js/components.js"></script>
+
+    <!-- Loans Dynamic Page Data and Renderer -->
+    <script src="../js/data/loans-data.js"></script>
+    <script src="../js/pages/loans.js"></script>
+
 
     <script>
         /* =========================================

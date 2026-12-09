@@ -1,7 +1,7 @@
 window.initNavigation = function (slot) {
   var header = slot.querySelector('.site-header'), drawer = slot.querySelector('#drawer'),
-      overlay = slot.querySelector('#overlay'), openBtn = slot.querySelector('#menu-open'),
-      drops = [].slice.call(slot.querySelectorAll('.drop'));
+    overlay = slot.querySelector('#overlay'), openBtn = slot.querySelector('#menu-open'),
+    drops = [].slice.call(slot.querySelectorAll('.drop'));
 
   var onScroll = function () { header.classList.toggle('scrolled', scrollY > 10); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -39,13 +39,83 @@ window.initNavigation = function (slot) {
     if (drawer.classList.contains('open')) { menu(false); openBtn.focus(); }
   });
 
-  var clean = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
-  var here = clean(location.pathname);
-  slot.querySelectorAll('a[data-nav]').forEach(function (a) {
-    if (clean(new URL(a.href).pathname) === here) {
-      a.setAttribute('aria-current', 'page');
+  // Active navigation state (supports dynamic product hash URLs)
+
+  var clean = function (path) {
+    return path.replace(/index\.html$/, '').replace(/\.html$/, '');
+  };
+
+  function updateActiveNavigation() {
+
+    var here = clean(location.pathname);
+    var hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+
+    var isCategoryPage = /\/(deposits|loans|services)\/$/.test(here);
+
+    var navLinks = slot.querySelectorAll('a[data-nav]');
+
+    // Clear previous active states
+    navLinks.forEach(function (a) {
+      a.removeAttribute('aria-current');
+
       var parent = a.closest('.drop, details');
-      if (parent) { parent.classList.add('current'); if (parent.tagName === 'DETAILS') parent.open = true; }
-    }
+
+      if (parent) {
+        parent.classList.remove('current');
+      }
+    });
+
+    navLinks.forEach(function (a) {
+
+      var linkPath = clean(new URL(a.href).pathname);
+      var isActive = false;
+
+      // Normal page matching
+      if (linkPath === here) {
+        isActive = !isCategoryPage || !hash ||
+          hash === 'deposit-overview' ||
+          hash === 'loan-overview' ||
+          hash === 'service-overview';
+      }
+
+      // Dynamic product matching using URL hash
+      if (!isActive && isCategoryPage && hash) {
+
+        if (linkPath.indexOf(here) === 0) {
+
+          var productSlug = linkPath.slice(here.length);
+
+          isActive = productSlug === hash;
+        }
+      }
+
+      if (isActive) {
+
+        a.setAttribute('aria-current', 'page');
+
+        var parent = a.closest('.drop, details');
+
+        if (parent) {
+          parent.classList.add('current');
+
+          if (parent.tagName === 'DETAILS') {
+            parent.open = true;
+          }
+        }
+      }
+
+    });
+  }
+
+  // Set active state on page load
+  updateActiveNavigation();
+
+  // Update when URL changes
+  window.addEventListener('hashchange', updateActiveNavigation);
+  window.addEventListener('popstate', updateActiveNavigation);
+
+  // Update after clicking navigation links
+  document.addEventListener('click', function () {
+    setTimeout(updateActiveNavigation, 0);
   });
 };
