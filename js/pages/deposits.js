@@ -1463,47 +1463,38 @@
          5. PRODUCT LINK CLICK HANDLING
       ========================================================= */
 
+  /* =========================================================
+     5. PRODUCT LINK CLICK HANDLING
+  ========================================================= */
+
   document.addEventListener("click", function (event) {
+
     const backLink = event.target.closest("[data-deposit-back]");
 
     if (backLink) {
       event.preventDefault();
 
-      if (window.location.hash) {
-        history.pushState(null, "", window.location.pathname);
-      }
+      history.pushState(null, "", window.location.pathname);
 
       showOverview();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
       return;
     }
 
     const productLink = event.target.closest(
-      "a[href*='savings-account.html'], " +
-        "a[href*='current-account.html'], " +
-        "a[href*='fixed-deposit.html'], " +
-        "a[href*='recurring-deposit.html'], " +
-        "a[href*='daily-deposit.html'], " +
-        "[data-deposit-product]",
+      "a[data-deposit-product]"
     );
 
     if (!productLink) {
       return;
     }
 
-    const href = productLink.getAttribute("href") || "";
-
-    let productId = productLink.dataset.depositProduct;
-
-    if (!productId) {
-      const match = href.match(
-        /(savings-account|current-account|fixed-deposit|recurring-deposit|daily-deposit)\.html/,
-      );
-
-      if (match) {
-        productId = match[1];
-      }
-    }
+    const productId = productLink.dataset.depositProduct;
 
     if (!productId || !products[productId]) {
       return;
@@ -1511,12 +1502,16 @@
 
     event.preventDefault();
 
-    if (window.location.hash !== "#" + productId) {
-      history.pushState(null, "", "#" + productId);
+    const newHash = "#" + encodeURIComponent(productId);
+
+    if (window.location.hash !== newHash) {
+      history.pushState(null, "", newHash);
     }
 
     showProduct(productId);
+
   });
+
 
   /* =========================================================
          6. BROWSER BACK AND FORWARD SUPPORT
